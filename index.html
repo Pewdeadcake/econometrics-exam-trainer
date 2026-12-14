@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KTEE309 Econometrics — Đề luyện thi FTU (20 MCQ + 2 Tính toán + 5 Tự luận)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">KTEE309</span>
+        <div>
+          <h1>Kinh tế lượng (Econometrics) — Luyện thi Ch.1 → Ch.7</h1>
+          <p class="brand-sub">Ngân hàng 1.800 câu (80% Ch.3–7 • 20% Ch.1–2) • 20 MCQ + 2 Tính toán + 5 Tự luận • 60 phút</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="metric-pill" title="Điểm tạm tính / chính thức">
+          <span class="metric-label">Điểm:</span>
+          <strong id="scoreDisplay">0.00 / 10.00</strong>
+        </div>
+        <div class="metric-pill timer-pill" title="Thời gian làm bài">
+          <span class="metric-label">Còn lại:</span>
+          <strong id="timerDisplay">60:00</strong>
+        </div>
+        <button id="btnTables" class="btn btn-outline" type="button">📐 Bảng tra cứu &amp; Stata</button>
+        <button id="btnEssayBank" class="btn btn-outline" type="button">📚 Kho Tự luận A+ (14)</button>
+        <button id="btnNewExam" class="btn btn-secondary" type="button">↻ Tạo đề mới</button>
+        <button id="btnSubmit" class="btn btn-primary" type="button">✓ Nộp bài</button>
+      </div>
+    </div>
+
+    <div class="nav-strip">
+      <div class="nav-inner">
+        <div class="section-tabs" role="tablist">
+          <button class="sec-tab active" data-filter="all" type="button">Tất cả (27 câu)</button>
+          <button class="sec-tab" data-filter="mcq" type="button">Phần I: Trắc nghiệm (20)</button>
+          <button class="sec-tab" data-filter="calc" type="button">Phần II: Tính toán (2)</button>
+          <button class="sec-tab" data-filter="essay" type="button">Phần III: Tự luận Stata &amp; Assumptions (5)</button>
+        </div>
+        <div id="navPills" class="nav-pills" aria-label="Điều hướng câu hỏi"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="summaryBanner" class="summary-banner hidden"></section>
+
+    <section id="secMcq" class="exam-section">
+      <div class="section-header">
+        <div>
+          <h2>Phần I — Trắc nghiệm (20 câu • 0.25đ/câu = 5.00đ)</h2>
+          <p>Bốc ngẫu nhiên từ ngân hàng <strong>1.400 câu</strong> (<strong>80% Ch.3–7</strong>: Hồi quy bội, Kiểm định &amp; Dự báo, Đa cộng tuyến, Heteroskedasticity, Tự tương quan, RESET, Jarque–Bera, Stata • <strong>20% Ch.1–2</strong>: Nền tảng &amp; OLS 2 biến).</p>
+        </div>
+      </div>
+      <div id="mcqContainer" class="cards-stack"></div>
+    </section>
+
+    <section id="secCalc" class="exam-section">
+      <div class="section-header">
+        <div>
+          <h2>Phần II — Bài tập Tính toán &amp; Dò bảng (2 câu • 1.25đ/câu = 2.50đ)</h2>
+          <p>Điền khuyết bảng Stata, kiểm định 1 phía / 2 phía / giả thuyết khác 0, xây dựng khoảng tin cậy, kiểm định F đồng thời và kiểm định chẩn đoán. Nhớ bấm <strong>📐 Bảng tra cứu &amp; Stata</strong> để tra giá trị tới hạn!</p>
+        </div>
+      </div>
+      <div id="calcContainer" class="cards-stack"></div>
+    </section>
+
+    <section id="secEssay" class="exam-section">
+      <div class="section-header">
+        <div>
+          <h2>Phần III — Tự luận Stata &amp; Assumptions (5 câu • 0.50đ/câu = 2.50đ)</h2>
+          <p>3 câu xoay quanh bảng Stata (<code>reg</code> đầy đủ, chẩn đoán VIF/Hetero/Autocorr, kiểm định β* ≠ 0 &amp; F-test) + 2 câu viết sâu về <strong>Gauss–Markov &amp; CLRM Assumptions</strong> kèm đáp án mẫu A+ dài &amp; chi tiết.</p>
+        </div>
+      </div>
+      <div id="essayContainer" class="cards-stack"></div>
+    </section>
+  </main>
+
+  <!-- Statistical Tables & Stata Anatomy Modal -->
+  <div id="tablesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="tablesModalTitle">
+    <div class="modal-backdrop" data-close="tablesModal"></div>
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <h3 id="tablesModalTitle">📐 Bảng tra phân phối (t, F, χ², DW) &amp; Giải phẫu bảng Stata <code>reg</code></h3>
+        <button class="modal-close" type="button" data-close="tablesModal">✕</button>
+      </div>
+      <div id="tablesModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Full A+ Essay Bank Modal -->
+  <div id="essayBankModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="essayBankTitle">
+    <div class="modal-backdrop" data-close="essayBankModal"></div>
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <h3 id="essayBankTitle">📚 Kho 14 Đề &amp; Đáp án mẫu Tự luận A+ (Stata + Toàn bộ Assumptions)</h3>
+        <button class="modal-close" type="button" data-close="essayBankModal">✕</button>
+      </div>
+      <div id="essayBankBody" class="modal-body">
+        <p class="loading-text">Đang tải ngân hàng tự luận...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="submitModal"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3>Xác nhận nộp bài KTEE309</h3>
+        <button class="modal-close" type="button" data-close="submitModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="submitConfirmText"></p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close="submitModal">Làm tiếp</button>
+          <button id="btnConfirmSubmit" class="btn btn-primary" type="button">Nộp bài &amp; Chấm điểm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./stat-tables.js"></script>
+  <script src="./exam-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
