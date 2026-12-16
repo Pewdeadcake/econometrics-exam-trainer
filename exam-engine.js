@@ -5,7 +5,7 @@ window.KTEE_STATIC_ENGINE = (function () {
 
   const MCQ_QUOTAS = {
     ch1_2_concepts: 2,
-    ch2_numeric: 2,
+    ch2_ols_theory: 2,
     ch3_mlr: 3,
     ch4_testing: 4,
     ch5_multicollinearity: 3,
